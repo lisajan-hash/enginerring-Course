@@ -19,6 +19,24 @@ https://first-line-web.vercel.app/
 
 Week 1 Session B
 
+Summary of the lesson
+
+1. What is virtualization
+2. What is DC and how many layers does it have
+3. What is looks like simple corporate model ( DC, worker machines and so on )
+4. What is version control ( Purpose, Commits, how it is working and beginner approach )
+5. Setup of small architecture with DC and working machine 
+
+
+Homework:
+1. Finish Windows machine ( Not DC ) installation - Mandatory
+2. Finish Linux server setup - Mandatory
+3. Finish Windows Server Setup and config DC - Optional
+4. Create Github version of your homework result, each session takeaway - Mandatory
+5. Create 1 - 3 risk list based on the setup which you have done and put in your github repo - Mandatory
+
+
+
 Instruction for DC setup:
 
 Setup vbox
