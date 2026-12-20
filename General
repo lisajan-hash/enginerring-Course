@@ -18,3 +18,62 @@ https://first-line-web.vercel.app/
 
 
 Week 1 Session B
+
+Instruction for DC setup:
+
+Setup vbox
+for DC create VM with RAM 4096MB, CPU 2, 60GB of non volatile memory ( HDD/SSD )
+Pick correct adapter (Choose internal one if it is not available choose bridge)
+Install Windows Server
+Set account password
+In windows server open windows powershell as administrator
+Run command
+Rename-Computer -NewName "DC01" -Restart
+Then
+New-NetIPAddress -InterfaceAlias "Ethernet" `
+ -IPAddress 10.10.10.10 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" `
+ -ServerAddresses 127.0.0.1
+
+Install Domain service in windows server
+Over powershell as admin run commands
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+
+Then
+Install-ADDSForest `
+ -DomainName "corp.lab" `
+ -DomainNetbiosName "CORP" `
+ -InstallDns `
+ -Force
+ 
+Check services
+Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode
+Get-Service NTDS, DNS, Netlogon | Select-Object Name, Status
+
+Create and populate non real enterprise users
+
+$ou = "OU=CorpUsers,DC=corp,DC=lab"
+New-ADOrganizationalUnit -Name "CorpUsers" -Path "DC=corp,DC=lab"
+"Finance","IT","Sales","HR" | ForEach-Object {
+ New-ADGroup -Name $_ -GroupScope Global -Path $ou
+}
+$people = @(
+ @{N="a.hakobyan"; F="Anna"; L="Hakobyan"; D="Finance"},
+ @{N="d.grigoryan";F="Davit"; L="Grigoryan";D="Finance"},
+ @{N="s.petrosyan";F="Suren"; L="Petrosyan";D="IT"},
+ @{N="m.avetisyan";F="Mariam"; L="Avetisyan";D="IT"},
+ @{N="k.sargsyan"; F="Karen"; L="Sargsyan"; D="Sales"},
+ @{N="n.harutyunyan";F="Nare"; L="Harutyunyan";D="Sales"},
+ @{N="v.manukyan"; F="Vahe"; L="Manukyan"; D="Sales"},
+ @{N="l.khachatryan";F="Lilit";L="Khachatryan";D="HR"},
+ @{N="g.mkrtchyan";F="Gevorg"; L="Mkrtchyan"; D="HR"},
+ @{N="svc-backup"; F="Service";L="Backup"; D="IT"}
+)
+foreach ($p in $people) {
+ New-ADUser -Name $p.N -GivenName $p.F -Surname $p.L `
+ -SamAccountName $p.N -UserPrincipalName "$($p.N)@corp.lab" `
+ -Path $ou -Department $p.D `
+ -AccountPassword (ConvertTo-SecureString "Welcome2Lab!" -AsPlainText -Force) `
+ -Enabled $true
+ Add-ADGroupMember -Identity $p.D -Members $p.N
+}
