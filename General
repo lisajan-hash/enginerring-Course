@@ -77,3 +77,27 @@ foreach ($p in $people) {
  -Enabled $true
  Add-ADGroupMember -Identity $p.D -Members $p.N
 }
+
+
+Instruction for Widnows Client setup:
+
+for Widnows Workstation create VM with RAM 3072MB, CPU 2, 50GB of non volatile memory ( HDD/SSD )
+Pick correct adapter (Choose internal one if it is not available choose bridge)
+Install Windows Client
+Set account password
+In windows  open windows powershell as administrator
+And run commands
+
+New-NetIPAddress -InterfaceAlias "Ethernet" `
+ -IPAddress 10.10.10.20 -PrefixLength 24
+
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" `
+ -ServerAddresses 10.10.10.10
+
+To check your result just run noted commands ( You should see that DC1 is visible )
+
+Resolve-DnsName -Name corp.lab -Type SRV
+Test-NetConnection 10.10.10.10 -Port 389
+
+
+
