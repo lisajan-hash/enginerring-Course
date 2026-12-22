@@ -157,3 +157,44 @@ Then
 ip -brief address
 
 To make sure that IP 10.10.10.30 was setup up 
+
+
+Week 2 Session A
+
+Summary of the lesson:
+
+1. Framework type ISO, NIST CSF, CIS Controls and alignement with Engineering 
+2. Hardening of the assets https://www.cisecurity.org/cis-benchmarks , https://www.bsi.bund.de/EN/Service-Navi/Publikationen/Studien/SiSyPHuS_Win10/AP11/SiSyPHuS_AP11_node.html
+3. Functions of NIST CSF ( Govern, Idnetify, Protect, Detect, respond, recover )
+4. Difference between Frameworks and CIS bencmark
+5. Controls kind - Prevent/Prevnetive, Detect/Detective, Correctiove/repair
+6. Attack stages Mitre and general ( Recon, Initial Access, Presistance, Privilege Escalation, Lateral Movement, Exfiltration )
+7. AI powered systems hardening layers ( Idnetities [Users, Agents], Data, Infrastructure, LLM )
+
+
+Homework:
+Red team (  Breaker team )
+Write script for powershell ( Windows Server, Workstation ) and bash ( Linux ) .
+Script just need to asses machine to see if control existing or not . If control existing it should print PASS , if not it should print FAIL
+1. Cover CIS control 4.4 ( Widnows Server and Lab-Server ) , 
+2. Cover CIS control 4.5 ( Windows workstation ),
+3. Cover CIS control 4.7 ( Widnows Server and Widnows workstation ),
+4. Cover CIS control 5.2 ( Widnows Server )
+5. Cover CIS control 7.3 ( Windows Server )
+6. Cover CIS control 10.1 ( Windows Workstation )
+
+Blue team ( Hardening team )
+Cover controls via powershell or manual way ( windows server, windows workstation ) and bash or manual way ( Linux )
+1. Cover CIS control 4.4 ( Widnows Server and Lab-Server ) , 
+2. Cover CIS control 4.5 ( Windows workstation ),
+3. Cover CIS control 4.7 ( Widnows Server and Widnows workstation ),
+4. Cover CIS control 5.2 ( Widnows Server )
+5. Cover CIS control 7.3 ( Windows Server )
+6. Cover CIS control 10.1 ( Windows Workstation )
+
+Rule of engagement:
+Breaker is providing their scripts to hardening team and each team member is running their own script inside virutalbox assets
+Hardening team after each harden action can use their own software to test the implementation .
+
+
+
