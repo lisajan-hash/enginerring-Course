@@ -229,7 +229,7 @@ Ports, Sevices and the way of communication with them.
 DHCP, DNS kinds, ARP broadcast, Routing
 
 Homework:
-For the team member who has setup Linux or any one of windows servers 
+For the team member who has setup Linux and windows servers ( DC, WS )
 1. Setup your lab-server ( Linux ) in way to prevent/Block  network calls from WS01 or DC01 over UDP Session 
 2. Setup firewall of your lab-server ( Linux ) to prevent/block calls from 10.10.10.10 or 10.10.10.20 IP addresses to PORT 18001
 3. Setup firewall of your lab-server ( Linux ) to prevent any calls  from WS01 or DC01 over TCP Session to HTTP/HTTPS ports
