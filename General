@@ -217,3 +217,45 @@ Example Risk description COLUMNS > Control type ( CIS ) COLUMN > Has the test fa
 Rule of engagement:
 During working with takeaway  and homework csv push ( upload ) to version control ( github ) , use only git from terminal component .
 
+Week 3 Session A:
+
+Summary of the lesson:
+Prompt engineering approach .
+Defintion of Client, Server and where can the live althogether .
+OSI Layers or what is going on when you type google.com and press enter .
+DNS work and how it is working 
+Network architecture approaches from the perspective of defense of applications and log collection.
+Ports, Sevices and the way of communication with them.
+DHCP, DNS kinds, ARP broadcast, Routing
+
+Homework:
+For the team member who has setup Linux or any one of windows servers 
+1. Setup your lab-server ( Linux ) in way to prevent/Block  network calls from WS01 or DC01 over UDP Session 
+2. Setup firewall of your lab-server ( Linux ) to prevent/block calls from 10.10.10.10 or 10.10.10.20 IP addresses to PORT 18001
+3. Setup firewall of your lab-server ( Linux ) to prevent any calls  from WS01 or DC01 over TCP Session to HTTP/HTTPS ports
+4. Use TCPDUMP to  save logs and share in github repo .
+
+For team members who has only 1 linux machines
+1. Install TCPDUMP on linux
+2. Put TCPDUMP to listen all calls on all interfaces to save incoming TCP or UDP port for 30 second . If you do not see calls just simaulate that calls via crafted script from your side  .
+3. Use TCPDUMP to  save logs and share in github repo .
+
+For team members who has ony 2 windows workstation and DC or 1 of them
+1. Block inbound UDP from 10.10.10.30
+2. Block inbound TCP from 10.10.10.30
+3. Block inbound UDP and TCP from 10.10.30
+4. Draft script to create file audit result of your work 
+5. Share file over github
+
+
+Rules of engagement:
+Homework repo pull push activity should be done over terminal . Before that setup your github repo to work with ssh .
+https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+
+Usage of Generative AI ( Not agentic ) is acceptable , but in logs you should provide your prompts and explain anytime when you will be asked .
+
+
+
+
+
