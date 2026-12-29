@@ -240,10 +240,10 @@ For team members who has only 1 linux machines
 2. Put TCPDUMP to listen all calls on all interfaces to save incoming TCP or UDP port for 30 second . If you do not see calls just simaulate that calls via crafted script from your side  .
 3. Use TCPDUMP to  save logs and share in github repo .
 
-For team members who has ony 2 windows workstation and DC or 1 of them
-1. Block inbound UDP from 10.10.10.30
+For team members who has ony 2 windows workstation and DC or 1 of them ( Intentionally I have left BUG in this place , correct or ignore it in tasks before proceed )
+1. Block inbound UDP from 10.10.10.30 and 10.10.777.30
 2. Block inbound TCP from 10.10.10.30
-3. Block inbound UDP and TCP from 10.10.30
+3. Block inbound UDP and TCP from 10.10.10.30 
 4. Draft script to create file audit result of your work 
 5. Share file over github
 
